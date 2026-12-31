@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Solarpunq charts</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@650&family=Karla:wght@400;700&display=swap">
+<style>
+:root{--rule:#e3d7c3}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#faf0dc;color:#000;font:16px/1.6 Karla,'Avenir Next',sans-serif}
+main{max-width:920px;margin:auto;padding:40px 16px}
+h1,h3{font-family:Quicksand,'Avenir Next',sans-serif;font-weight:650;line-height:1.2;margin:0 0 24px}
+.vizes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.viz{margin:0;background:#fff8ea;border:1px solid var(--rule);border-radius:18px;padding:20px;display:flex;flex-direction:column}
+.viz.wide{grid-column:1/-1}.viz h3{font-size:20px;margin:0}.viz>p{margin:4px 0 14px;font-size:14px;color:#5b4f63}
+.viz svg{margin-bottom:14px}
+.viz figcaption{border-top:1px solid var(--rule);margin-top:auto;padding-top:12px;font-size:14px;line-height:1.45}
+.viz figcaption b,.viz figcaption span{display:block}
+@media(max-width:760px){.vizes{grid-template-columns:minmax(0,1fr)}}
+</style>
+<script type="importmap">{"imports":{"d3":"https://cdn.jsdelivr.net/npm/d3@7.9.0/+esm"}}</script>
+</head>
+<body>
+<main>
+<h1>Solarpunq charts</h1>
+<div class="vizes">
+<figure class="viz wide"><h3>What's in season?</h3><p>Harvest through the year. Height is each crop against its own best week.</p><div data-chart="ridge" role="img" aria-label="Sample ridgeline plot: fourteen crops ordered by peak month, from citrus in January to mushrooms in November"></div><figcaption><b>Ridgeline</b><span>Many things rising and fading over time. Drawn as layered hills, sorted by peak.</span></figcaption></figure>
+<figure class="viz"><h3>How does the work change?</h3><p>Share of the commune's work, year 1 to 50</p><div data-chart="stack" role="img" aria-label="Sample stacked area chart with time running down: farming and building shrink while care and art grow"></div><figcaption><b>Stacked area, 100%</b><span>How a whole gets re-divided over time. Time runs down, like soil layers.</span></figcaption></figure>
+<figure class="viz"><h3>Where does everyone live?</h3><p>Each dot is 10 people</p><div data-chart="dots" role="img" aria-label="Sample dot density map: an invented island where two thirds of people live in a highlighted band along a canal"></div><figcaption><b>Dot density map</b><span>Where people really are. One region lit up to make the point.</span></figcaption></figure>
+<figure class="viz"><h3>What if every block got solar funding?</h3><p>Homes on shared solar</p><div data-chart="line" role="img" aria-label="Sample line chart: shared solar rose from 12 to 34 percent, then splits into a dotted range from 40 to 64 percent"></div><figcaption><b>Line</b><span>Change over time. Solid is real, dotted is what if.</span></figcaption></figure>
+<figure class="viz"><h3>Which crop feeds the most people?</h3><p>People fed per plot</p><div data-chart="bar" role="img" aria-label="Sample bar chart: potatoes 41, beans 33, squash 24, kale 15, berries 6"></div><figcaption><b>Bar</b><span>Comparing amounts. Sorted, one bar in violet.</span></figcaption></figure>
+<figure class="viz"><h3>Do gardens make neighbors?</h3><p>Neighbors people know by name</p><div data-chart="scatter" role="img" aria-label="Sample scatter plot: blocks with more garden plots know more neighbors, except Elm Street"></div><figcaption><b>Scatter</b><span>How two things relate. The odd one out in violet.</span></figcaption></figure>
+<figure class="viz"><h3>Where does the water go?</h3><p>Share of daily water</p><div data-chart="sun" role="img" aria-label="Sample sunburst: fields 45 percent, homes 33 percent, wetland 22 percent, each split into smaller parts"></div><figcaption><b>Sunburst</b><span>Parts inside parts. Three or four groups, labeled in place.</span></figcaption></figure>
+<figure class="viz wide"><h3>What gets built first?</h3><p>One year of the commune</p><div data-chart="gantt" role="img" aria-label="Sample Gantt chart: canals and seed dome finished, solar and orchard under way, library to come"></div><figcaption><b>Gantt</b><span>Work over time. Violet is done, lavender is to come.</span></figcaption></figure>
+</div>
+<p class="small">All charts use sample data.</p>
+</main>
+<script type="module" src="examples/demo.js"></script>
+</body>
+</html>
