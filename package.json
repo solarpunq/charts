@@ -1,0 +1,14 @@
+{
+  "name": "solarpunq-charts",
+  "version": "0.1.0",
+  "description": "D3 charts in the Solarpunq style",
+  "type": "module",
+  "main": "src/index.js",
+  "files": ["src", "dist"],
+  "scripts": {
+    "start": "npx serve .",
+    "build": "node build.js"
+  },
+  "peerDependencies": { "d3": "^7.9.0" },
+  "devDependencies": { "d3": "^7.9.0", "esbuild": "^0.25.0" }
+}
