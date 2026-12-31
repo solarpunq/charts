@@ -16,7 +16,7 @@ function tooltip() {
   return tip;
 }
 
-// Sizes the chart to its container, draws it once when it scrolls into view, and redraws on resize.
+// fit, draw once, redraw on resize
 export function mount(target, options, draw) {
   const root = d3.select(target);
   if (root.empty()) throw new Error(`solarpunq charts: nothing found for ${target}`);
@@ -39,7 +39,7 @@ export function mount(target, options, draw) {
     svg.attr("viewBox", [0, 0, width, height]);
     draw({
       svg, width, height,
-      // A transition when the chart is arriving, the plain selection when it is only being resized.
+      // animate on arrival, not on resize
       move: (sel, delay = 0, duration = theme.motion.duration) => animate ? sel.transition().delay(delay).duration(duration).ease(d3.easeCubicOut) : sel,
       from: (value, end) => animate ? value : end,
       tip: (sel, name, text) => sel

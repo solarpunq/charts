@@ -3,7 +3,7 @@ import { theme } from "./theme.js";
 import { mount } from "./mount.js";
 
 // data: [{ name, value }]
-// highlight: the one bar that gets the colour. The biggest, unless you say otherwise.
+// highlight: defaults to biggest
 export function bar(target, data, { height = 250, highlight, sort = true, format = String, unit = "", labelWidth = 76, ...options } = {}) {
   const rows = sort ? d3.sort(data, (d) => -d.value) : data, point = highlight ?? d3.greatest(rows, (d) => d.value).name;
   return mount(target, { height, ...options }, ({ svg, width, move, from, tip }) => {

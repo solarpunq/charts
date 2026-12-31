@@ -1,4 +1,3 @@
-// Makes dist/solarpunq-charts.js, for pages that load D3 from a script tag.
 import { build } from "esbuild";
 
 const d3FromPage = {

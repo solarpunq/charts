@@ -1,4 +1,4 @@
-// All of this is made up.
+// fake data
 import * as d3 from "d3";
 
 export const months = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ");
@@ -18,7 +18,7 @@ export const work = [
   { year: 50, Farming: 12, Building: 11, Repair: 17, Art: 31, Care: 29 },
 ];
 
-// An invented island: 600 dots, exactly 400 of them inside the band along the canal.
+// 600 dots, 400 on the canal
 export const island = (() => {
   const random = d3.randomLcg(0.41), normal = d3.randomNormal.source(random)(0, 1), canal = [[22, 32], [36, 53], [54, 41], [68, 33], [78, 49]];
   const away = (x, y) => d3.min(d3.pairs(canal), ([a, b]) => {

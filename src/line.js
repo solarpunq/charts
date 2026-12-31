@@ -2,8 +2,8 @@ import * as d3 from "d3";
 import { theme } from "./theme.js";
 import { mount, axisText, ids } from "./mount.js";
 
-// data: [[x, y], ...]          what happened, drawn solid
-// whatIf: [{ name, values }]   what might, always drawn dotted
+// data: [[x, y], ...]          solid
+// whatIf: [{ name, values }]   dotted
 export function line(target, data, { height = 250, whatIf = [], format = String, xFormat = String, yMax, now = format(data[data.length - 1][1]), endWidth = 74, ...options } = {}) {
   return mount(target, { height, ...options }, ({ svg, width, move, from, tip }) => {
     const left = 34, right = width - (whatIf.length ? endWidth : 14), top = 16, bottom = height - 28, last = data[data.length - 1];

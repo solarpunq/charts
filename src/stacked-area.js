@@ -3,7 +3,7 @@ import { theme } from "./theme.js";
 import { mount, ids } from "./mount.js";
 
 // data: [{ [time]: 1, Farming: 46, Building: 34, ... }]
-// Every row is stretched to 100%, so it shows shares, never totals. Time runs down.
+// shares, not totals
 export function stackedArea(target, data, { height = 340, time = "year", keys = Object.keys(data[0]).filter((k) => k !== time), colors = theme.series, timeFormat = String, labelWidth = 52, ...options } = {}) {
   return mount(target, { height, ...options }, ({ svg, width, move, from, tip }) => {
     const left = labelWidth, right = width - 14, top = 24, bottom = height - 10;
@@ -21,7 +21,7 @@ export function stackedArea(target, data, { height = 340, time = "year", keys = 
     svg.append("g").selectAll("text").data([0, 0.5, 1]).join("text").attr("x", x).attr("y", 14).attr("text-anchor", (_, i) => ["start", "middle", "end"][i]).text(d3.format(".0%"));
     svg.append("g").selectAll("text").data(data).join("text").attr("x", left - 8).attr("y", (d, i) => y(d[time]) + (i ? 0 : 10)).attr("text-anchor", "end").text((d) => timeFormat(d[time]));
 
-    // Each name sits where its band is widest, away from the top and bottom edges.
+    // label at widest point
     const spots = layers.map((d) => {
       const steps = d3.range(top + 24, bottom - 24, 4).map((py) => {
         const t = y.invert(py), i = Math.min(d.length - 1, d3.bisector((p) => p.data[time]).left(d, t)), a = d[Math.max(0, i - 1)], b = d[i];

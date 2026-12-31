@@ -3,7 +3,7 @@ import { theme } from "./theme.js";
 import { mount } from "./mount.js";
 
 // data: { name, children: [{ name, children: [{ name, value }] }] }
-// Keep it to three or four groups. Past that, a bar chart is easier to read.
+// max 4 groups
 export function sunburst(target, data, { height = 290, colors = ["#7b5fd1", "#c99a3f", "#6d7f55", "#d9735f"], unit = "", ...options } = {}) {
   const tree = d3.hierarchy(data).sum((d) => d.value ?? 0).sort((a, b) => b.value - a.value), share = (d) => d3.format(".0%")(d.value / tree.value);
   const top = (d) => { while (d.depth > 1) d = d.parent; return d.data.name; };

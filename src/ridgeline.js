@@ -9,7 +9,7 @@ import { theme } from "./theme.js";
 import { mount, axisText, ids } from "./mount.js";
 
 // data: [{ name, values: [[x, y], ...] }]
-// normalize: true scales every row to its own peak, so height shows when, not how much.
+// normalize: each row to its own peak
 export function ridgeline(target, data, { height = 480, normalize = true, sort = true, overlap = 2.3, xTicks, xFormat, labelWidth = 96, describe, ...options } = {}) {
   const peak = (row) => d3.greatest(row.values, (v) => v[1]);
   const rows = sort ? d3.sort(data, (row) => peak(row)[0]) : data;

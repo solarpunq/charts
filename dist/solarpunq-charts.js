@@ -64,7 +64,7 @@ var solarpunq = (() => {
       land: "#dde5cd",
       highlight: "#f1d596"
     },
-    // In this order, neighbouring colours stay apart for colourblind readers.
+    // order is colorblind-safe
     series: ["#c99a3f", "#7b5fd1", "#d9735f", "#b7a2ea", "#2a9d7c"],
     hill: ["#7b5fd1", "#cdb4dc", "#f7d8cf"],
     font: "Karla, 'Avenir Next', sans-serif",
@@ -110,7 +110,7 @@ var solarpunq = (() => {
         svg,
         width,
         height,
-        // A transition when the chart is arriving, the plain selection when it is only being resized.
+        // animate on arrival, not on resize
         move: (sel, delay = 0, duration = theme.motion.duration) => animate ? sel.transition().delay(delay).duration(duration).ease(d3.easeCubicOut) : sel,
         from: (value, end) => animate ? value : end,
         tip: (sel, name, text) => sel.on("pointermove pointerdown", (event, d) => {

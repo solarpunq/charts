@@ -3,7 +3,7 @@ import { theme } from "./theme.js";
 import { mount, axisText } from "./mount.js";
 
 // data: [{ name, x, y }]
-// The trend line is a least-squares fit. It leaves out the highlighted dot, and says so on hover.
+// trend: least squares, skips highlight
 export function scatter(target, data, { height = 250, highlight, trend = true, xLabel = "", xUnit = "", yUnit = "", ...options } = {}) {
   return mount(target, { height, ...options }, ({ svg, width, move, from, tip }) => {
     const left = 34, right = width - 14, top = 14, bottom = height - (xLabel ? 42 : 24);

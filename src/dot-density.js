@@ -3,7 +3,7 @@ import { theme } from "./theme.js";
 import { mount } from "./mount.js";
 
 // data: { region: GeoJSON, dots: [[x, y], ...], highlight?: GeoJSON }
-// For real places, pass a D3 projection. Without one, x and y are used as they are.
+// real places: pass a projection
 export function dotDensity(target, { region, dots, highlight }, { height = 340, projection = d3.geoIdentity(), caption, highlightText = "", radius = 1.7, ...options } = {}) {
   return mount(target, { height, ...options }, ({ svg, width, move, from, tip }) => {
     projection.fitExtent([[6, 6], [width - 6, height - (caption ? 36 : 6)]], region);
